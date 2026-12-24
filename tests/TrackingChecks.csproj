@@ -25,6 +25,8 @@
     <Compile Include="..\ShipbreakerVr\Tracking\ChordMemberDelay.cs" Link="ChordMemberDelay.cs" />
     <Compile Include="..\ShipbreakerVr\Tracking\RoomMarkerGeometry.cs" Link="RoomMarkerGeometry.cs" />
     <Compile Include="..\ShipbreakerVr\Tracking\HapticEnvelope.cs" Link="HapticEnvelope.cs" />
+    <Compile Include="..\ShipbreakerVr\Tracking\ViewGeometry.cs" Link="ViewGeometry.cs" />
+    <Compile Include="..\ShipbreakerVr\Tracking\PolledActionEdge.cs" Link="PolledActionEdge.cs" />
     <Compile Include="..\ShipbreakerVr\Tracking\TriggerLatch.cs" Link="TriggerLatch.cs" />
     <Compile Include="..\ShipbreakerVr\Tracking\InputUpdateWatchdog.cs" Link="InputUpdateWatchdog.cs" />
     <Compile Include="..\ShipbreakerVr\Tracking\NativeAimFeature.cs" Link="NativeAimFeature.cs" />

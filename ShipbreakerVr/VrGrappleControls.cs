@@ -127,7 +127,8 @@ internal sealed class VrGrappleControls : MonoBehaviour
     }
     internal static Camera RaycastCamera(RaycastSystem system)
     {
-        return system is GrappleRaycastSystem || system is GrapplePushRaycastSystem ? AimCamera() : LynxCameraController.MainCamera;
+        return system is GrappleRaycastSystem || system is GrapplePushRaycastSystem ? AimCamera() :
+            system is InteractRaycastSystem || system is GrabRaycastSystem ? ViewFocusPatches.FocusCamera() : LynxCameraController.MainCamera;
     }
     internal static bool Owns(LaserRope value)
     {
