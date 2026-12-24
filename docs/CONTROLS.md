@@ -34,6 +34,8 @@ The active layout follows controller capabilities. Steam Frame exposes the nativ
 | Left stick in menus | Navigate |
 | Right stick in menus | Scroll |
 
+Movement, turning, interact prompts, hand grabs and carried objects follow where the headset is facing, so turning in real life does not require recentring. Set `[Movement] HeadRelative` or `[Focus] FollowsView` to `false` for the suit-relative behaviour. Couch/gamepad play always steers relative to the suit.
+
 Stock range, upgrades, heat, tether capacity and other tool rules remain in effect. The mod changes aim/input/presentation, not reach. Tool guides indicate applicable effective range; visual guides do not extend it.
 
 ## Steam Frame

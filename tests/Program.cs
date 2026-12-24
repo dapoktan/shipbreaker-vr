@@ -236,6 +236,7 @@ internal static class Program
     {
         LegacyJoystickChecks.Run(Check);
         InputModeChecks.Run(Check);
+        ViewFocusChecks.Run(Check);
         CheckSplitGamepad();
         CheckHudPatchTargets();
         CheckPresentation();

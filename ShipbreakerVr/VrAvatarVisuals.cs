@@ -94,6 +94,7 @@ internal sealed class VrAvatarVisuals : MonoBehaviour
     }
     internal static void RegisterGrab(GrabController value, Animator handAnimator)
     {
+        VrThrusterPack.Register(value);
         if (!instance) return;
         if (instance.grab == value && instance.animator == handAnimator) return;
         instance.Restore(); instance.headVisibility.Clear(); instance.grab = value; instance.animator = handAnimator;

@@ -2,6 +2,12 @@
 
 Based on Raicuparta/shipbreaker-vr commit `0c13a9997b9725d699092688d51277f4bc9b0211`. Current release: **0.4.44 beta1**. Earlier sections describe their original milestone and are retained as historical design context.
 
+## View-relative play and tutorial input (unreleased)
+
+The rig follows the suit body; the headset only rotates the view on top, so `VrCamera.ViewCamera.transform.localRotation` is how far the player has turned away from the suit. `VrView.MotionHead` exposes that view in motion-controller mode only. `ViewRelativeMovementPatches` substitutes it for the thrust and push-off frames and re-expresses each turn/roll step about the view's axes. `ViewFocusPatches` supplies a non-rendering copy of the native camera facing where the headset does for the interact/grab searches, throws, seen triggers and head-locked HUD markers, and swings the rest point used to pull carried loose objects. The grapple keeps its hand aim; wall/heavy grabs and hand animation keep native points.
+
+`TutorialInputPatches` gives the tutorial objective system the same movement/grapple values that gameplay receives, because it polls raw PlayerActions that stay idle in motion mode. `VrThrusterPack` rotates only the pack mesh. `VrTargetInfoDepth` scales the target readout about the eye point to the target's depth, and restores authored placement whenever `VrHudCurve` reads the layout. Each hook set installs separately; changed game code disables only that set.
+
 ## 0.4.42 input ownership and presentation
 
 `VrInputMode` samples native InControl devices and tracked controller activity before PlayerActions consume the tick. `Tracking/InputModeSelection` ignores poses, first-seen held controls and drift, and prioritizes near-simultaneous motion input over gamepad echoes. Each handoff cancels owned tool/menu actions and requires neutral controls. `NativeGamepadRouting` suppresses native input only until that neutral gate is armed; normal InControl device selection then resumes.

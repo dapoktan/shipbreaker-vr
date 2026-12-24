@@ -9,7 +9,7 @@ namespace ShipbreakerVr;
 public class VrUi : MonoBehaviour
 {
     private static readonly Dictionary<int, VrUi> Controllers = new Dictionary<int, VrUi>();
-    private const float ForwardOffset = 1.3f;
+    internal const float ForwardOffset = 1.3f;
     private int canvasId;
     private Canvas canvas;
     private CanvasScaler scaler;

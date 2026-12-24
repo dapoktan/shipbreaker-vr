@@ -36,6 +36,10 @@ public class ShipbreakerVrMod : BaseUnityPlugin
         VrHudCurve.Configure(Config);
         VrRoomMarkers.Configure(Config);
         VrHaptics.Configure(Config);
+        ViewRelativeMovementPatches.Configure(Config);
+        ViewFocusPatches.Configure(Config);
+        VrThrusterPack.Configure(Config);
+        VrTargetInfoDepth.Configure(Config);
         Debug.Log("[ShipbreakerVr] Legacy joystick bounds protection installed=" + LegacyJoystickSafety.Install());
         var corePatches = new Harmony("ShipbreakerVr.Core");
         foreach (var type in Assembly.GetExecutingAssembly().GetTypes())
@@ -51,6 +55,8 @@ public class ShipbreakerVrMod : BaseUnityPlugin
         gameObject.AddComponent<VrGrappleControls>();
         gameObject.AddComponent<VrAdditionalToolControls>();
         gameObject.AddComponent<VrAvatarVisuals>();
+        gameObject.AddComponent<VrThrusterPack>();
+        gameObject.AddComponent<VrTargetInfoDepth>();
         gameObject.AddComponent<VrHelmetDamage>();
         gameObject.AddComponent<VrRoomMarkers>();
         gameObject.AddComponent<VrHaptics>();
@@ -60,6 +66,11 @@ public class ShipbreakerVrMod : BaseUnityPlugin
         RoomMarkerPatches.InstallOptional();
         HapticEventPatches.InstallOptional();
         HelmetDamagePatches.InstallOptional();
+        VrView.InstallOptional("TutorialInput", TutorialInputPatches.Install);
+        VrView.InstallOptional("ViewRelativeMovement", ViewRelativeMovementPatches.Install);
+        VrView.InstallOptional("ViewFocusGrab", ViewFocusPatches.InstallGrab);
+        VrView.InstallOptional("ViewFocusMarkers", ViewFocusPatches.InstallMarkers);
+        VrView.InstallOptional("ViewFocusCarry", ViewFocusPatches.InstallCarry);
     }
 
     private void Update()

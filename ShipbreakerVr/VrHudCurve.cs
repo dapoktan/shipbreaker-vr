@@ -34,6 +34,7 @@ internal sealed class VrHudCurve : IDisposable
     internal static void SubmitMesh(CanvasRenderer renderer, Mesh source)
     {
         using var measurement = new VrUiPerformance.Scope(VrUiPerformance.Work.MeshSubmission);
+        using var authored = new VrTargetInfoDepth.AuthoredPlacement(renderer);
         // Unity 2020 has no CanvasRenderer.GetMesh. Capture only mesh submissions from
         // the UI/TMP managed pipeline, before its reusable worker mesh is overwritten.
         if (VrRoomMarkers.IsRoomGraphic(renderer)) { renderer.SetMesh(source); return; }
@@ -100,6 +101,7 @@ internal sealed class VrHudCurve : IDisposable
     internal static bool IsHelmet(Canvas canvas) => canvas && canvas.name == "HUD Canvas - Helmet";
     private static bool IsHud(Canvas canvas) => canvas &&
         (IsHelmet(canvas) || canvas.name == "HUD Canvas - Other" || canvas.name == "OverlayHUDElements");
+    internal static bool HeadLocked => followHead.Value;
     internal static bool FollowsHead(Canvas canvas) => followHead.Value && IsHud(canvas);
     internal static float PanelWidth(Canvas canvas) => IsHud(canvas) ? panelWidth.Value : 2f;
     internal static float VerticalLayoutScale(Canvas canvas) => IsHud(canvas) ? verticalRoom.Value : 1f;
@@ -111,6 +113,7 @@ internal sealed class VrHudCurve : IDisposable
     internal void Apply(Canvas canvas)
     {
         using var measurement = new VrUiPerformance.Scope(VrUiPerformance.Work.Curvature);
+        using var placement = new VrTargetInfoDepth.FramePlacement(canvas);
         if (failed || !IsHud(canvas) || !(canvas.transform is RectTransform)) return;
         try
         {

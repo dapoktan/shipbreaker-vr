@@ -1,5 +1,13 @@
 # Changes
 
+## Unreleased — tutorial input and view-relative play
+
+- Let tutorial objectives see motion-controller thrust, roll, brake and grapple input, so those steps complete.
+- Thrust, turn, roll and push off relative to the headset's facing instead of the suit body, so turning in real life no longer skews the controls until recentring. Motion controllers only; `[Movement] HeadRelative = false` restores the old behaviour.
+- Search for interact prompts, terminals, pickups and grab points where the headset is looking; hand-carried loose objects, throws and head-locked HUD markers follow the view too. Motion controllers only; `[Focus] FollowsView = false` restores the old behaviour.
+- Keep the player's thruster pack behind the view when turning in real life (`[Body] FollowsView`).
+- Show the target's name, mass, value and distance at the target's own depth, removing the doubled text caused by reading a 1.3 m HUD while looking at a distant object (`[HUD] TargetInfoAtObjectDepth`).
+
 ## 0.4.44 beta1 — responsive tool switching and heat-bar visibility
 
 - Apply the settling delay only when the same selected tool returns from being stowed for a grab or interaction. Ordinary tool selection no longer adds a minimum visibility delay. Retain synchronized heat-bar hiding and the guard against tools rising from the feet after interactions.
